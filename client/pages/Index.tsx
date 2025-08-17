@@ -151,13 +151,15 @@ export default function Index() {
                 </div>
 
                 {/* Urgency/Delivery Section */}
-                <div className="mb-8 p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
-                  <div className="flex items-center gap-3">
-                    <Truck className="h-5 w-5 text-green-600" />
-                    <span className="font-semibold text-green-800">
-                      Arrives by Thu, Aug 21
-                    </span>
-                    <span className="text-red-600 font-medium ml-auto">
+                <div className="mb-6 sm:mb-8 p-3 sm:p-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                    <div className="flex items-center gap-2">
+                      <Truck className="h-4 w-4 sm:h-5 sm:w-5 text-green-600" />
+                      <span className="text-sm sm:text-base font-semibold text-green-800">
+                        Arrives by Thu, Aug 21
+                      </span>
+                    </div>
+                    <span className="text-sm sm:text-base text-red-600 font-medium sm:ml-auto">
                       ⚡ Limited stock available
                     </span>
                   </div>
@@ -167,17 +169,17 @@ export default function Index() {
                 <Button
                   onClick={() => handleBuyClick("hero")}
                   size="lg"
-                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 text-xl font-bold rounded-2xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 mb-4"
+                  className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 sm:py-4 text-lg sm:text-xl font-bold rounded-2xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 mb-3 sm:mb-4 touch-manipulation"
                 >
                   Buy Now on Walmart
-                  <ShoppingCart className="ml-3 h-6 w-6" />
+                  <ShoppingCart className="ml-2 sm:ml-3 h-5 w-5 sm:h-6 sm:w-6" />
                 </Button>
 
                 <Button
                   onClick={scrollToProduct}
                   variant="outline"
                   size="lg"
-                  className="w-full py-4 text-lg font-semibold rounded-2xl border-2 border-blue-600 text-blue-600 hover:bg-blue-50"
+                  className="w-full py-3 sm:py-4 text-base sm:text-lg font-semibold rounded-2xl border-2 border-blue-600 text-blue-600 hover:bg-blue-50 touch-manipulation"
                 >
                   Learn More About This Product
                 </Button>
