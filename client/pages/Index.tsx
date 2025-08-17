@@ -387,12 +387,12 @@ export default function Index() {
               {/* CTA after Trust */}
               <div className="text-center mt-8">
                 <Button
-                  onClick={() => handleBuyClick("trust")}
+                  onClick={handleCardClick}
                   size="lg"
-                  className="bg-white text-blue-600 hover:bg-gray-50 px-8 py-4 text-lg font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                  className="bg-white text-blue-600 hover:bg-gray-50 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 touch-manipulation"
                 >
-                  Buy Now on Walmart
-                  <ShoppingCart className="ml-2 h-5 w-5" />
+                  View Product Details
+                  <ShoppingCart className="ml-2 h-4 w-4 sm:h-5 sm:w-5" />
                 </Button>
               </div>
             </div>
