@@ -510,13 +510,13 @@ export default function Index() {
 
         {/* Enhanced Product Modal */}
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <DialogContent className="max-w-6xl w-full max-h-[95vh] overflow-y-auto bg-white border-0 rounded-3xl shadow-2xl">
+          <DialogContent className="max-w-6xl w-[95vw] max-h-[95vh] overflow-y-auto bg-white border-0 rounded-3xl shadow-2xl sm:w-full">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="p-8"
+              className="p-4 sm:p-8"
             >
               <button
                 onClick={() => setIsModalOpen(false)}
