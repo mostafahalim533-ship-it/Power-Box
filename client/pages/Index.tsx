@@ -30,7 +30,6 @@ import { StickyCTA } from "@/components/StickyCTA";
 
 export default function Index() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isPurchaseModalOpen, setIsPurchaseModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   // Professional pricing
   const [salePrice] = useState(31.95);
