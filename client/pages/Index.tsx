@@ -603,7 +603,10 @@ export default function Index() {
 
                   <div className="space-y-3 md:space-y-4">
                     <Button
-                      onClick={() => handleBuyClick("modal")}
+                      onClick={() => {
+                        setIsModalOpen(false);
+                        handleBuyClick("modal");
+                      }}
                       size="lg"
                       className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 md:py-4 text-base md:text-lg font-bold rounded-2xl touch-manipulation"
                     >
