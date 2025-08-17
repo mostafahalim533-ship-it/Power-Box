@@ -580,9 +580,7 @@ export default function Index() {
 
                   {/* Modal Pricing */}
                   <div className="mb-6 p-4 bg-blue-50 rounded-2xl border border-blue-200">
-                    <div className="text-3xl font-bold text-gray-900 mb-2">
-                      ${salePrice}
-                    </div>
+                    <PricingDisplay salePrice={salePrice} size="lg" className="mb-2" />
                     <div className="text-sm text-green-600 font-medium">
                       ✓ Subscribe & Save available
                     </div>
