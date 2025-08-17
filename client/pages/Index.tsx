@@ -560,22 +560,22 @@ export default function Index() {
 
                 <div className="order-1 md:order-2">
                   <DialogHeader>
-                    <DialogTitle className="text-3xl font-bold text-gray-900 mb-4">
+                    <DialogTitle className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 md:mb-4 line-clamp-3">
                       Nutritious Snack Box with Breakfast Bars and Delicious
                       Chips | Gift A Snack (42 Count)
                     </DialogTitle>
                   </DialogHeader>
 
-                  <div className="flex items-center mb-6">
+                  <div className="flex items-center mb-4 md:mb-6">
                     <div className="flex">
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`h-5 w-5 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                          className={`h-4 w-4 md:h-5 md:w-5 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                         />
                       ))}
                     </div>
-                    <span className="ml-2 text-gray-600">
+                    <span className="ml-2 text-sm md:text-base text-gray-600">
                       (4.6/5) 23 reviews
                     </span>
                   </div>
