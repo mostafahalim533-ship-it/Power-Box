@@ -134,9 +134,7 @@ export default function Index() {
                 {/* Price Section */}
                 <div className="mb-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200">
                   <div className="flex items-center gap-4 mb-4">
-                    <span className="text-4xl font-bold text-gray-900">
-                      ${salePrice}
-                    </span>
+                    <PricingDisplay salePrice={salePrice} size="lg" />
                     <div className="flex flex-col">
                       <span className="text-sm text-green-600 font-medium">
                         ✓ Subscribe & Save available
