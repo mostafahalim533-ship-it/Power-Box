@@ -526,14 +526,14 @@ export default function Index() {
                 <X className="h-6 w-6" />
               </button>
 
-              <div className="grid md:grid-cols-2 gap-8 items-start">
+              <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-start">
                 {/* Image Carousel */}
-                <div className="relative">
+                <div className="relative order-2 md:order-1">
                   <div className="relative overflow-hidden rounded-2xl shadow-2xl">
                     <img
                       src={productImages[currentImageIndex]}
                       alt="Nutritious Snack Box - Gift A Snack"
-                      className="w-full h-auto"
+                      className="w-full h-auto max-h-[300px] md:max-h-none object-contain"
                       loading="lazy"
                     />
                   </div>
@@ -542,21 +542,23 @@ export default function Index() {
                     <>
                       <button
                         onClick={prevImage}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-lg hover:bg-white"
+                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-lg hover:bg-white touch-manipulation"
+                        aria-label="Previous image"
                       >
-                        <ChevronLeft className="h-5 w-5" />
+                        <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
                       </button>
                       <button
                         onClick={nextImage}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-lg hover:bg-white"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-lg hover:bg-white touch-manipulation"
+                        aria-label="Next image"
                       >
-                        <ChevronRight className="h-5 w-5" />
+                        <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
                       </button>
                     </>
                   )}
                 </div>
 
-                <div>
+                <div className="order-1 md:order-2">
                   <DialogHeader>
                     <DialogTitle className="text-3xl font-bold text-gray-900 mb-4">
                       Nutritious Snack Box with Breakfast Bars and Delicious
