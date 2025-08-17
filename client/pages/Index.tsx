@@ -44,9 +44,9 @@ export default function Index() {
   ];
 
   const handleBuyClick = (location: string) => {
-    // Track conversion event
+    // Track conversion event and redirect directly
     console.log(`Buy clicked from: ${location}`);
-    setIsPurchaseModalOpen(true);
+    handleProceedToWalmart();
   };
 
   const handleProceedToWalmart = () => {
