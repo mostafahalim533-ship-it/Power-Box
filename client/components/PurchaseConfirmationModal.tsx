@@ -57,31 +57,31 @@ export function PurchaseConfirmationModal({
           </div>
 
           {/* Product Section */}
-          <div className="grid md:grid-cols-2 gap-6 items-center mb-8">
-            <div className="text-center">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6 items-center mb-6 md:mb-8">
+            <div className="text-center order-2 md:order-1">
               <img
                 src={productImage}
                 alt={productName}
-                className="w-full max-w-xs mx-auto rounded-2xl shadow-lg"
+                className="w-full max-w-[200px] sm:max-w-xs mx-auto rounded-2xl shadow-lg"
                 loading="lazy"
               />
             </div>
 
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <div className="order-1 md:order-2">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-3 md:mb-4 line-clamp-3">
                 {productName}
               </h2>
 
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-3 md:mb-4">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`h-4 w-4 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                      className={`h-3 w-3 sm:h-4 sm:w-4 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                     />
                   ))}
                 </div>
-                <span className="text-sm text-gray-600">
+                <span className="text-xs sm:text-sm text-gray-600">
                   4.6 ⭐ (23 reviews)
                 </span>
               </div>
