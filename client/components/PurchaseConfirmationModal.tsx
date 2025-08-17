@@ -31,13 +31,13 @@ export function PurchaseConfirmationModal({
 }: PurchaseConfirmationModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl w-full max-h-[95vh] overflow-y-auto bg-white border-0 rounded-3xl shadow-2xl">
+      <DialogContent className="max-w-2xl w-[95vw] max-h-[95vh] overflow-y-auto bg-white border-0 rounded-3xl shadow-2xl sm:w-full">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="p-8"
+          className="p-4 sm:p-6 md:p-8"
         >
           <button
             onClick={onClose}
