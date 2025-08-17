@@ -605,7 +605,7 @@ export default function Index() {
                     <Button
                       onClick={() => {
                         setIsModalOpen(false);
-                        handleBuyClick("modal");
+                        handleProceedToWalmart();
                       }}
                       size="lg"
                       className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 md:py-4 text-base md:text-lg font-bold rounded-2xl touch-manipulation"
