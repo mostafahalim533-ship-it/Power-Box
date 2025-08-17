@@ -496,23 +496,6 @@ export default function Index() {
           </div>
         </motion.section>
 
-        {/* Purchase Confirmation Modal */}
-        <PurchaseConfirmationModal
-          isOpen={isPurchaseModalOpen}
-          onClose={() => setIsPurchaseModalOpen(false)}
-          onProceedToWalmart={handleProceedToWalmart}
-          productName="Nutritious Snack Box with Breakfast Bars and Delicious Chips | Gift A Snack (42 Count)"
-          productImage={productImages[0]}
-          price={salePrice}
-          benefits={[
-            "42 delicious and nutritious snacks",
-            "Perfect mix of breakfast bars and savory treats",
-            "Individually wrapped for convenience",
-            "Suitable for all ages - adults, teens, college students",
-            "Beautiful presentation with greeting card",
-            "High-quality, attractive packaging",
-          ]}
-        />
 
         {/* Enhanced Product Modal */}
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
