@@ -158,21 +158,21 @@ export function PurchaseConfirmationModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="space-y-4">
+          <div className="space-y-3 md:space-y-4">
             <Button
               onClick={onProceedToWalmart}
               size="lg"
-              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 text-xl font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 md:py-4 text-lg md:text-xl font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 touch-manipulation"
             >
               Proceed to Walmart Checkout
-              <ShoppingCart className="ml-3 h-6 w-6" />
+              <ShoppingCart className="ml-2 md:ml-3 h-5 w-5 md:h-6 md:w-6" />
             </Button>
 
             <Button
               onClick={onClose}
               variant="outline"
               size="lg"
-              className="w-full py-4 text-lg font-semibold rounded-2xl border-2 hover:bg-gray-50"
+              className="w-full py-3 md:py-4 text-base md:text-lg font-semibold rounded-2xl border-2 hover:bg-gray-50 touch-manipulation"
             >
               Continue Browsing
             </Button>
