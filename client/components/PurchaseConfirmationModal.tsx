@@ -86,14 +86,16 @@ export function PurchaseConfirmationModal({
                 </span>
               </div>
 
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 mb-4">
-                <div className="text-3xl font-bold text-gray-900 mb-2">
-                  ${price}
-                </div>
-                <div className="text-sm text-green-600 font-medium">
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-3 md:p-4 mb-4">
+                <PricingDisplay
+                  salePrice={price}
+                  size="md"
+                  className="mb-2 [&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
+                />
+                <div className="text-xs sm:text-sm text-green-600 font-medium">
                   ✓ Subscribe & Save available
                 </div>
-                <div className="text-sm text-blue-600 font-medium">
+                <div className="text-xs sm:text-sm text-blue-600 font-medium">
                   ✓ Walmart+ offer eligible
                 </div>
               </div>
