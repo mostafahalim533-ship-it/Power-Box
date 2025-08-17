@@ -615,7 +615,7 @@ export default function Index() {
         </Dialog>
 
         {/* Sticky CTA for Mobile */}
-        <StickyCTA onClick={() => handleBuyClick("sticky")} />
+        <StickyCTA onClick={handleCardClick} />
       </div>
 
       {/* Enhanced Structured Data */}
