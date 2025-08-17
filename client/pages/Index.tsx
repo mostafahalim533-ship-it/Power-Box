@@ -27,6 +27,7 @@ import {
 import { PricingDisplay } from "@/components/PricingDisplay";
 import { FloatingSnacks } from "@/components/FloatingSnacks";
 import { StickyCTA } from "@/components/StickyCTA";
+import { CustomerReviews } from "@/components/CustomerReviews";
 
 export default function Index() {
   const [isModalOpen, setIsModalOpen] = useState(false);
