@@ -126,7 +126,9 @@ export default function Index() {
                   <span className="text-base sm:text-lg font-semibold text-gray-700">
                     4.6 ⭐
                   </span>
-                  <span className="text-sm sm:text-base text-gray-600">from 23 reviews</span>
+                  <span className="text-sm sm:text-base text-gray-600">
+                    from 23 reviews
+                  </span>
                 </div>
 
                 {/* Price Section */}
@@ -497,7 +499,6 @@ export default function Index() {
           </div>
         </motion.section>
 
-
         {/* Enhanced Product Modal - Fixed 3-Part Layout */}
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
           <DialogContent className="fixed inset-0 z-[1001] w-screen h-screen sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-[640px] sm:h-[90vh] sm:max-h-[800px] sm:translate-x-[-50%] sm:translate-y-[-50%] bg-white border-0 rounded-none sm:rounded-2xl shadow-2xl p-0 overflow-hidden">
@@ -512,8 +513,8 @@ export default function Index() {
               <div className="relative flex-shrink-0 bg-white border-b border-gray-200 p-4 sm:p-6">
                 <DialogHeader>
                   <DialogTitle className="text-xl sm:text-2xl font-bold text-gray-900 leading-tight pr-12">
-                    Nutritious Snack Box with Breakfast Bars and Delicious
-                    Chips | Gift A Snack (42 Count)
+                    Nutritious Snack Box with Breakfast Bars and Delicious Chips
+                    | Gift A Snack (42 Count)
                   </DialogTitle>
                 </DialogHeader>
 
@@ -531,8 +532,8 @@ export default function Index() {
               <div
                 className="flex-1 overflow-y-auto p-4 sm:p-6"
                 style={{
-                  maxHeight: 'calc(100vh - 120px - 80px)', // Account for header and footer
-                  WebkitOverflowScrolling: 'touch'
+                  maxHeight: "calc(100vh - 120px - 80px)", // Account for header and footer
+                  WebkitOverflowScrolling: "touch",
                 }}
               >
                 {/* Product Image */}
@@ -598,8 +599,12 @@ export default function Index() {
                 {/* Pieces Count */}
                 <div className="mb-4 p-4 bg-gray-50 rounded-xl">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold text-gray-900 text-base">Pieces Count:</span>
-                    <span className="text-lg font-bold text-blue-600">42 Items</span>
+                    <span className="font-semibold text-gray-900 text-base">
+                      Pieces Count:
+                    </span>
+                    <span className="text-lg font-bold text-blue-600">
+                      42 Items
+                    </span>
                   </div>
                   <p className="text-sm text-gray-600 mt-1">
                     Perfect variety for extended enjoyment
@@ -608,14 +613,16 @@ export default function Index() {
 
                 {/* More Details Section - Always Visible */}
                 <div className="mb-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-3">More Details</h3>
+                  <h3 className="text-lg font-bold text-gray-900 mb-3">
+                    More Details
+                  </h3>
                   <div className="space-y-2">
                     {[
                       "Ultimate snack experience in a beautifully designed high-end packaging box",
                       "Packed with a variety of breakfast bars and savory snacks for daily energy",
                       "Individually packaged snacks for convenient grab-and-go options",
                       "Ideal for adults, teens, and college students alike",
-                      "Arrives with a heartwarming greeting card for a personal touch"
+                      "Arrives with a heartwarming greeting card for a personal touch",
                     ].map((detail, index) => (
                       <div key={index} className="flex items-start gap-3">
                         <div className="bg-green-100 rounded-full p-1 mt-0.5 flex-shrink-0">
