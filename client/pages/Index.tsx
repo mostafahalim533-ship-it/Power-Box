@@ -116,30 +116,34 @@ export default function Index() {
                 </h1>
 
                 {/* Rating */}
-                <div className="flex items-center gap-3 mb-6">
+                <div className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
                   <div className="flex items-center">
                     {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className={`h-5 w-5 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                        className={`h-4 w-4 sm:h-5 sm:w-5 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                       />
                     ))}
                   </div>
-                  <span className="text-lg font-semibold text-gray-700">
+                  <span className="text-base sm:text-lg font-semibold text-gray-700">
                     4.6 ⭐
                   </span>
-                  <span className="text-gray-600">from 23 reviews</span>
+                  <span className="text-sm sm:text-base text-gray-600">from 23 reviews</span>
                 </div>
 
                 {/* Price Section */}
-                <div className="mb-8 p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200">
-                  <div className="flex items-center gap-4 mb-4">
-                    <PricingDisplay salePrice={salePrice} size="lg" />
+                <div className="mb-6 sm:mb-8 p-4 sm:p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl border border-blue-200">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-3 sm:mb-4">
+                    <PricingDisplay
+                      salePrice={salePrice}
+                      size="lg"
+                      className="[&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
+                    />
                     <div className="flex flex-col">
-                      <span className="text-sm text-green-600 font-medium">
+                      <span className="text-xs sm:text-sm text-green-600 font-medium">
                         ✓ Subscribe & Save available
                       </span>
-                      <span className="text-sm text-blue-600 font-medium">
+                      <span className="text-xs sm:text-sm text-blue-600 font-medium">
                         ✓ Walmart+ offer eligible
                       </span>
                     </div>
