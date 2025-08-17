@@ -581,31 +581,35 @@ export default function Index() {
                   </div>
 
                   {/* Modal Pricing */}
-                  <div className="mb-6 p-4 bg-blue-50 rounded-2xl border border-blue-200">
-                    <PricingDisplay salePrice={salePrice} size="lg" className="mb-2" />
-                    <div className="text-sm text-green-600 font-medium">
+                  <div className="mb-4 md:mb-6 p-3 md:p-4 bg-blue-50 rounded-2xl border border-blue-200">
+                    <PricingDisplay
+                      salePrice={salePrice}
+                      size="md"
+                      className="mb-2 [&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
+                    />
+                    <div className="text-xs sm:text-sm text-green-600 font-medium">
                       ✓ Subscribe & Save available
                     </div>
-                    <div className="text-sm text-blue-600 font-medium">
+                    <div className="text-xs sm:text-sm text-blue-600 font-medium">
                       ✓ Walmart+ offer eligible
                     </div>
                   </div>
 
-                  <div className="space-y-4">
+                  <div className="space-y-3 md:space-y-4">
                     <Button
                       onClick={() => handleBuyClick("modal")}
                       size="lg"
-                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 text-lg font-bold rounded-2xl"
+                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 md:py-4 text-base md:text-lg font-bold rounded-2xl touch-manipulation"
                     >
                       Buy Now on Walmart
-                      <ShoppingCart className="ml-2 h-5 w-5" />
+                      <ShoppingCart className="ml-2 h-4 w-4 md:h-5 md:w-5" />
                     </Button>
 
                     <Button
                       onClick={() => setIsModalOpen(false)}
                       variant="outline"
                       size="lg"
-                      className="w-full py-4 text-lg font-semibold rounded-2xl"
+                      className="w-full py-3 md:py-4 text-base md:text-lg font-semibold rounded-2xl touch-manipulation"
                     >
                       Continue Browsing
                     </Button>
