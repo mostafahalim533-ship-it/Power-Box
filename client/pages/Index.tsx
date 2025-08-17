@@ -452,6 +452,9 @@ export default function Index() {
           </div>
         </motion.section>
 
+        {/* Customer Reviews Section */}
+        <CustomerReviews />
+
         {/* Final CTA Section */}
         <motion.section
           initial={{ opacity: 0, y: 50 }}
