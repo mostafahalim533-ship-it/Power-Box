@@ -500,113 +500,154 @@ export default function Index() {
 
         {/* Enhanced Product Modal */}
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-          <DialogContent className="max-w-6xl w-[95vw] max-h-[95vh] overflow-y-auto bg-white border-0 rounded-3xl shadow-2xl sm:w-full">
+          <DialogContent className="max-w-4xl w-full h-[90vh] sm:max-h-[95vh] overflow-hidden bg-white border-0 rounded-none sm:rounded-3xl shadow-2xl sm:w-[95vw] p-0">
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="p-4 sm:p-8"
+              className="h-full flex flex-col"
             >
+              {/* Close Button */}
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="absolute top-4 right-4 p-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors z-10"
+                className="absolute top-4 right-4 p-3 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors z-50 shadow-lg"
                 aria-label="Close modal"
               >
                 <X className="h-6 w-6" />
               </button>
 
-              <div className="grid md:grid-cols-2 gap-6 md:gap-8 items-start">
-                {/* Image Carousel */}
-                <div className="relative order-2 md:order-1">
-                  <div className="relative overflow-hidden rounded-2xl shadow-2xl">
-                    <img
-                      src={productImages[currentImageIndex]}
-                      alt="Nutritious Snack Box - Gift A Snack"
-                      className="w-full h-auto max-h-[300px] md:max-h-none object-contain"
-                      loading="lazy"
-                    />
+              {/* Scrollable Content */}
+              <div className="flex-1 overflow-y-auto">
+                <div className="p-4 sm:p-6 md:p-8 pb-24">
+                  {/* Product Image - Full width at top */}
+                  <div className="relative mb-6">
+                    <div className="relative overflow-hidden rounded-2xl shadow-xl">
+                      <img
+                        src={productImages[currentImageIndex]}
+                        alt="Nutritious Snack Box - Gift A Snack"
+                        className="w-full h-64 sm:h-80 object-contain bg-gray-50"
+                        loading="lazy"
+                      />
+                    </div>
+
+                    {productImages.length > 1 && (
+                      <>
+                        <button
+                          onClick={prevImage}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-3 shadow-lg hover:bg-white touch-manipulation"
+                          aria-label="Previous image"
+                        >
+                          <ChevronLeft className="h-5 w-5" />
+                        </button>
+                        <button
+                          onClick={nextImage}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-3 shadow-lg hover:bg-white touch-manipulation"
+                          aria-label="Next image"
+                        >
+                          <ChevronRight className="h-5 w-5" />
+                        </button>
+                      </>
+                    )}
                   </div>
 
-                  {productImages.length > 1 && (
-                    <>
-                      <button
-                        onClick={prevImage}
-                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-lg hover:bg-white touch-manipulation"
-                        aria-label="Previous image"
-                      >
-                        <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
-                      </button>
-                      <button
-                        onClick={nextImage}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2 shadow-lg hover:bg-white touch-manipulation"
-                        aria-label="Next image"
-                      >
-                        <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
-                      </button>
-                    </>
-                  )}
-                </div>
-
-                <div className="order-1 md:order-2">
-                  <DialogHeader>
-                    <DialogTitle className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 md:mb-4 line-clamp-3">
+                  {/* Product Title */}
+                  <DialogHeader className="mb-6">
+                    <DialogTitle className="text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
                       Nutritious Snack Box with Breakfast Bars and Delicious
                       Chips | Gift A Snack (42 Count)
                     </DialogTitle>
                   </DialogHeader>
 
-                  <div className="flex items-center mb-4 md:mb-6">
+                  {/* Rating */}
+                  <div className="flex items-center mb-6">
                     <div className="flex">
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`h-4 w-4 md:h-5 md:w-5 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                          className={`h-5 w-5 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                         />
                       ))}
                     </div>
-                    <span className="ml-2 text-sm md:text-base text-gray-600">
-                      (4.6/5) 23 reviews
+                    <span className="ml-3 text-lg text-gray-600 font-medium">
+                      4.6 ⭐ (23 reviews)
                     </span>
                   </div>
 
-                  {/* Modal Pricing */}
-                  <div className="mb-4 md:mb-6 p-3 md:p-4 bg-blue-50 rounded-2xl border border-blue-200">
+                  {/* Pricing */}
+                  <div className="mb-6 p-4 bg-blue-50 rounded-2xl border border-blue-200">
                     <PricingDisplay
                       salePrice={salePrice}
-                      size="md"
-                      className="mb-2 [&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
+                      size="lg"
+                      className="mb-3"
                     />
-                    <div className="text-xs sm:text-sm text-green-600 font-medium">
+                    <div className="text-sm text-green-600 font-medium mb-1">
                       ✓ Subscribe & Save available
                     </div>
-                    <div className="text-xs sm:text-sm text-blue-600 font-medium">
+                    <div className="text-sm text-blue-600 font-medium">
                       ✓ Walmart+ offer eligible
                     </div>
                   </div>
 
-                  <div className="space-y-3 md:space-y-4">
-                    <Button
-                      onClick={() => {
-                        setIsModalOpen(false);
-                        handleProceedToWalmart();
-                      }}
-                      size="lg"
-                      className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 md:py-4 text-base md:text-lg font-bold rounded-2xl touch-manipulation"
-                    >
-                      Buy Now on Walmart
-                      <ShoppingCart className="ml-2 h-4 w-4 md:h-5 md:w-5" />
-                    </Button>
-
-                    <Button
-                      onClick={() => setIsModalOpen(false)}
-                      variant="outline"
-                      size="lg"
-                      className="w-full py-3 md:py-4 text-base md:text-lg font-semibold rounded-2xl touch-manipulation"
-                    >
-                      Continue Browsing
-                    </Button>
+                  {/* Pieces Count */}
+                  <div className="mb-6 p-4 bg-gray-50 rounded-xl">
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-gray-900 text-lg">Pieces Count:</span>
+                      <span className="text-xl font-bold text-blue-600">42 Items</span>
+                    </div>
+                    <p className="text-sm text-gray-600 mt-1">
+                      Perfect variety for extended enjoyment
+                    </p>
                   </div>
+
+                  {/* More Details Section */}
+                  <div className="mb-8">
+                    <h3 className="text-xl font-bold text-gray-900 mb-4">More Details</h3>
+                    <div className="space-y-3">
+                      {[
+                        "Ultimate snack experience in a beautifully designed high-end packaging box",
+                        "Packed with a variety of breakfast bars and savory snacks for daily energy",
+                        "Individually packaged snacks for convenient grab-and-go options",
+                        "Ideal for adults, teens, and college students alike",
+                        "Arrives with a heartwarming greeting card for a personal touch"
+                      ].map((detail, index) => (
+                        <div key={index} className="flex items-start gap-3">
+                          <div className="bg-green-100 rounded-full p-1 mt-1">
+                            <Check className="h-4 w-4 text-green-600" />
+                          </div>
+                          <p className="text-gray-700 leading-relaxed text-base">
+                            {detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Sticky Bottom Button */}
+              <div className="sticky bottom-0 bg-white border-t border-gray-200 p-4 shadow-lg">
+                <div className="space-y-3">
+                  <Button
+                    onClick={() => {
+                      setIsModalOpen(false);
+                      handleProceedToWalmart();
+                    }}
+                    size="lg"
+                    className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 text-lg font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 touch-manipulation"
+                  >
+                    Buy Now on Walmart
+                    <ShoppingCart className="ml-3 h-6 w-6" />
+                  </Button>
+
+                  <Button
+                    onClick={() => setIsModalOpen(false)}
+                    variant="outline"
+                    size="lg"
+                    className="w-full py-3 text-base font-semibold rounded-2xl touch-manipulation"
+                  >
+                    Continue Browsing
+                  </Button>
                 </div>
               </div>
             </motion.div>
