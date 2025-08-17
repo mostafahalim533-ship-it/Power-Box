@@ -467,10 +467,12 @@ export default function Index() {
 
             {/* Final Pricing Reminder */}
             <div className="bg-white/20 backdrop-blur rounded-2xl p-6 mb-8 inline-block">
-              <div className="text-4xl font-bold text-white mb-2">
-                ${salePrice}
-              </div>
-              <div className="text-blue-100">
+              <PricingDisplay
+                salePrice={salePrice}
+                size="lg"
+                className="[&>div:first-child>span:first-child]:text-white/70 [&>div:first-child>span:last-child]:text-white [&>div:last-child]:text-white/80"
+              />
+              <div className="text-blue-100 mt-3">
                 <div>✓ Subscribe & Save available</div>
                 <div>✓ Free 90-day returns</div>
                 <div>✓ Arrives by Thu, Aug 21</div>
