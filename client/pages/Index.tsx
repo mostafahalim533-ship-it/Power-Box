@@ -486,12 +486,12 @@ export default function Index() {
             </div>
 
             <Button
-              onClick={() => handleBuyClick("final")}
+              onClick={handleCardClick}
               size="lg"
-              className="bg-white text-blue-600 hover:bg-gray-50 px-12 py-6 text-xl font-bold rounded-2xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300"
+              className="bg-white text-blue-600 hover:bg-gray-50 px-8 sm:px-12 py-4 sm:py-6 text-lg sm:text-xl font-bold rounded-2xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 touch-manipulation"
             >
-              Buy Now on Walmart
-              <ShoppingCart className="ml-3 h-6 w-6" />
+              View Product Details
+              <ShoppingCart className="ml-2 sm:ml-3 h-5 w-5 sm:h-6 sm:w-6" />
             </Button>
           </div>
         </motion.section>
