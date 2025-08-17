@@ -8,6 +8,7 @@ import {
   DialogHeader,
 } from "@/components/ui/dialog";
 import { CountdownTimer } from "@/components/CountdownTimer";
+import { PricingDisplay } from "@/components/PricingDisplay";
 
 interface PurchaseConfirmationModalProps {
   isOpen: boolean;
