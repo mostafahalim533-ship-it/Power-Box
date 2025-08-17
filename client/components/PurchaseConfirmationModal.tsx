@@ -8,6 +8,7 @@ import {
   DialogHeader,
 } from "@/components/ui/dialog";
 import { CountdownTimer } from "@/components/CountdownTimer";
+import { PricingDisplay } from "@/components/PricingDisplay";
 
 interface PurchaseConfirmationModalProps {
   isOpen: boolean;
@@ -30,13 +31,13 @@ export function PurchaseConfirmationModal({
 }: PurchaseConfirmationModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl w-full max-h-[95vh] overflow-y-auto bg-white border-0 rounded-3xl shadow-2xl">
+      <DialogContent className="max-w-2xl w-[95vw] max-h-[95vh] overflow-y-auto bg-white border-0 rounded-3xl shadow-2xl sm:w-full">
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="p-8"
+          className="p-4 sm:p-6 md:p-8"
         >
           <button
             onClick={onClose}
@@ -56,43 +57,45 @@ export function PurchaseConfirmationModal({
           </div>
 
           {/* Product Section */}
-          <div className="grid md:grid-cols-2 gap-6 items-center mb-8">
-            <div className="text-center">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6 items-center mb-6 md:mb-8">
+            <div className="text-center order-2 md:order-1">
               <img
                 src={productImage}
                 alt={productName}
-                className="w-full max-w-xs mx-auto rounded-2xl shadow-lg"
+                className="w-full max-w-[200px] sm:max-w-xs mx-auto rounded-2xl shadow-lg"
                 loading="lazy"
               />
             </div>
 
-            <div>
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            <div className="order-1 md:order-2">
+              <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-3 md:mb-4 line-clamp-3">
                 {productName}
               </h2>
 
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-3 md:mb-4">
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`h-4 w-4 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+                      className={`h-3 w-3 sm:h-4 sm:w-4 ${i < 4 || (i === 4 && i < 4.6) ? "text-yellow-400 fill-current" : "text-gray-300"}`}
                     />
                   ))}
                 </div>
-                <span className="text-sm text-gray-600">
+                <span className="text-xs sm:text-sm text-gray-600">
                   4.6 ⭐ (23 reviews)
                 </span>
               </div>
 
-              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-4 mb-4">
-                <div className="text-3xl font-bold text-gray-900 mb-2">
-                  ${price}
-                </div>
-                <div className="text-sm text-green-600 font-medium">
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-3 md:p-4 mb-4">
+                <PricingDisplay
+                  salePrice={price}
+                  size="md"
+                  className="mb-2 [&>div:first-child]:flex-col sm:[&>div:first-child]:flex-row [&>div:first-child]:items-start sm:[&>div:first-child]:items-center [&>div:first-child]:gap-2 sm:[&>div:first-child]:gap-3"
+                />
+                <div className="text-xs sm:text-sm text-green-600 font-medium">
                   ✓ Subscribe & Save available
                 </div>
-                <div className="text-sm text-blue-600 font-medium">
+                <div className="text-xs sm:text-sm text-blue-600 font-medium">
                   ✓ Walmart+ offer eligible
                 </div>
               </div>
@@ -155,21 +158,21 @@ export function PurchaseConfirmationModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="space-y-4">
+          <div className="space-y-3 md:space-y-4">
             <Button
               onClick={onProceedToWalmart}
               size="lg"
-              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-4 text-xl font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+              className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white py-3 md:py-4 text-lg md:text-xl font-bold rounded-2xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 touch-manipulation"
             >
               Proceed to Walmart Checkout
-              <ShoppingCart className="ml-3 h-6 w-6" />
+              <ShoppingCart className="ml-2 md:ml-3 h-5 w-5 md:h-6 md:w-6" />
             </Button>
 
             <Button
               onClick={onClose}
               variant="outline"
               size="lg"
-              className="w-full py-4 text-lg font-semibold rounded-2xl border-2 hover:bg-gray-50"
+              className="w-full py-3 md:py-4 text-base md:text-lg font-semibold rounded-2xl border-2 hover:bg-gray-50 touch-manipulation"
             >
               Continue Browsing
             </Button>
