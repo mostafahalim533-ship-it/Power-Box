@@ -57,7 +57,6 @@ export default function Index() {
     link.target = "_blank";
     link.rel = "noopener noreferrer nofollow";
     link.click();
-    setIsPurchaseModalOpen(false);
   };
 
   const handleCardClick = () => {
