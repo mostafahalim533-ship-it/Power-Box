@@ -10,8 +10,8 @@ interface PricingData {
 
 export function usePricing(salePrice: number): PricingData {
   return useMemo(() => {
-    // Calculate regular price using the formula: SalePrice ÷ 0.7
-    const calculatedRegularPrice = salePrice / 0.7;
+    // Calculate regular price using the formula: SalePrice × 1.3
+    const calculatedRegularPrice = salePrice * 1.3;
 
     // Round up to the nearest value ending with .99
     const roundedRegularPrice = Math.ceil(calculatedRegularPrice - 0.01) + 0.99;
